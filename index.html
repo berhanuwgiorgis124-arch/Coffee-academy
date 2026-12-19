@@ -1,95 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#183d2b">
-  <title>Coffee Academy</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f2eb;
-      color: #24352b;
-    }
-    header {
-      background: #183d2b;
-      color: white;
-      padding: 28px 20px;
-      border-radius: 0 0 25px 25px;
-    }
-    header h1 { margin: 0 0 8px; }
-    .container { padding: 20px; }
-    .welcome {
-      background: white;
-      padding: 20px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-    }
-    .modules {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .module {
-      background: white;
-      padding: 18px 12px;
-      border-radius: 14px;
-      border: 1px solid #e5e0d5;
-    }
-    .module h3 { font-size: 16px; }
-    .module p { font-size: 13px; color: #777; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2b">
+<title>Coffee Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f4ed;color:#24352a}
+header{background:#173d2b;color:white;padding:25px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#dce9dd}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:white}
+button{border:0;border-radius:8px;padding:10px 15px;background:#d6a64f;color:#172b20;font-weight:bold}
+main{padding:18px;max-width:800px;margin:auto}
+.hero{background:#244d36;color:white;padding:25px;border-radius:15px;margin-bottom:22px}
+.hero h2{font-size:25px}
+.hero p{line-height:1.6}
+h2.section{font-size:21px}
+.card{background:white;padding:18px;border-radius:12px;margin:12px 0;border:1px solid #e6e5dc}
+.card h3{margin:0 0 8px;color:#245337}
+.card p{line-height:1.5;color:#626b62}
+.tag{display:inline-block;background:#f5e8c9;color:#77551e;padding:5px 9px;border-radius:20px;font-size:12px}
+footer{text-align:center;padding:25px;color:#68746a}
+</style>
 </head>
 <body>
-  <header>
-    <h1>☕ Coffee Academy</h1>
-    <p>Learn Coffee. Improve Quality. Build Your Future.</p>
-  </header>
 
-  <main class="container">
-    <section class="welcome">
-      <h2>Welcome to Coffee Academy!</h2>
-      <p>Your online coffee learning platform.</p>
-    </section>
+<header>
+<h1>☕ Coffee Academy</h1>
+<p>Learn Coffee. Improve Quality. Build Your Future.</p>
+</header>
 
-    <h2>Learning Modules</h2>
-    <div class="modules">
-      <div class="module">
-        <h3>☕ Coffee Basics</h3>
-        <p>Introduction to coffee</p>
-      </div>
-      <div class="module">
-        <h3>🌱 Processing</h3>
-        <p>Washed, Natural, Honey</p>
-      </div>
-      <div class="module">
-        <h3>🏆 Grading</h3>
-        <p>Coffee Grade 1–5</p>
-      </div>
-      <div class="module">
-        <h3>📊 Defect Calculation</h3>
-        <p>Full and Half Defects</p>
-      </div>
-      <div class="module">
-        <h3>👃 Cupping</h3>
-        <p>Aroma, Acidity, Body</p>
-      </div>
-      <div class="module">
-        <h3>📦 Export Quality</h3>
-        <p>Export quality standards</p>
-      </div>
-    </div>
-  </main>
+<nav>
+<strong id="navTitle">Coffee Education</strong>
+<button onclick="changeLanguage()" id="langBtn">አማርኛ</button>
+</nav>
 
-  <footer>
-    Coffee Academy © 2026
-  </footer>
+<main>
+<section class="hero">
+<h2 id="welcome">Welcome to Coffee Academy</h2>
+<p id="intro">Your learning journey from coffee farming to international coffee markets starts here.</p>
+<button onclick="document.getElementById('courses').scrollIntoView()"
+id="startBtn">Explore Courses</button>
+</section>
+
+<h2 class="section" id="courseTitle">Our Courses</h2>
+<div id="courses"></div>
+
+</main>
+
+<footer>
+<p>☕ Coffee Academy</p>
+<p>Education for the Coffee Community</p>
+</footer>
+
+<script>
+let language="en";
+
+const courses=[
+["🌱","Coffee Farming","From seed selection to coffee production.","ከዘር ምርጫ እስከ ቡና ምርት ድረስ።"],
+["🌿","Nursery & Seedling","Seed preparation and nursery management.","የዘር ዝግጅትና የችግኝ እንክብካቤ።"],
+["🌳","Farm Management","Pruning, soil care and farm practices.","የእርሻ አስተዳደርና የአፈር እንክብካቤ።"],
+["🧺","Harvesting & Sorting","Cherry selection, picking and sorting.","የቡና ፍሬ መልቀምና መለየት።"],
+["💧","Coffee Processing","Washed, Natural, Honey and Anaerobic.","የቡና ማቀነባበር ዘዴዎች።"],
+["☀️","Drying & Storage","Drying, moisture and safe storage.","ማድረቅ፣ እርጥበትና ማከማቻ።"],
+["🔬","Coffee Grading","Green coffee grading and defect analysis.","የቡና ደረጃ አሰጣጥና ጉድለት ምርመራ።"],
+["☕","Cupping & Quality","Sensory evaluation and quality control.","የቡና ጣዕም ምዘናና ጥራት ቁጥጥር።"],
+["📦","Coffee Export","Warehouse, preparation and export standards.","የመጋዘን አስተዳደርና የወጪ ንግድ ደረጃዎች።"]
+];
+
+function render(){
+document.getElementById("courses").innerHTML=courses.map((c,i)=>`
+<div class="card">
+<h3>${c[0]} ${language==="en"?c[1]:c[1]}</h3>
+<p>${language==="en"?c[2]:c[3]}</p>
+<span class="tag">${language==="en"?"PREMIUM COURSE":"የክፍያ ትምህርት"}</span>
+</div>`).join("");
+
+document.getElementById("welcome").textContent=
+language==="en"?"Welcome to Coffee Academy":"ወደ ቡና አካዳሚ እንኳን በደህና መጡ";
+
+document.getElementById("intro").textContent=
+language==="en"?"Your learning journey from coffee farming to international coffee markets starts here.":"ከቡና እርሻ እስከ ዓለም አቀፍ ገበያ ያለውን ትምህርት እዚህ ይጀምሩ።";
+
+document.getElementById("courseTitle").textContent=
+language==="en"?"Our Courses":"የትምህርት ክፍሎቻችን";
+
+document.getElementById("startBtn").textContent=
+language==="en"?"Explore Courses":"ትምህርቶችን ይመልከቱ";
+
+document.getElementById("navTitle").textContent=
+language==="en"?"Coffee Education":"የቡና ትምህርት";
+
+document.getElementById("langBtn").textContent=
+language==="en"?"አማርኛ":"English";
+}
+
+function changeLanguage(){
+language=language==="en"?"am":"en";
+render();
+}
+render();
+</script>
 </body>
 </html>

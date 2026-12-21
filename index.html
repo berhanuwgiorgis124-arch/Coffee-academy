@@ -1,134 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173d2b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coffee Academy</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f4ed;color:#24352a;font-family:Arial,sans-serif}
-header{background:#173d2b;color:white;padding:23px 18px}
-header h1{margin:0}
-nav{background:white;padding:13px 18px;display:flex;justify-content:space-between}
-button{border:0;border-radius:8px;padding:11px 15px;background:#d6a64f;color:#173d2b;font-weight:bold;cursor:pointer}
-main{max-width:760px;margin:auto;padding:17px}
-.hero,.card,.lesson{background:white;padding:18px;border-radius:13px;margin:13px 0}
-.hero{background:#244d36;color:white}
-.card{border:1px solid #e5e5dc;cursor:pointer}
-.card h3{color:#245337;margin:0 0 8px}
-.card p{line-height:1.5;color:#626b62}
-.tag{font-size:12px;background:#f5e8c9;padding:5px 9px;border-radius:20px}
-.lesson{line-height:1.7}
-.back{background:#e3e8e2;margin-bottom:12px}
-footer{text-align:center;padding:25px;color:#68746a}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f2eb;color:#29251f}
+header{background:#3b2418;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:28px}
+header p{margin:0;color:#ead9c8}
+nav{display:flex;justify-content:center;gap:10px;padding:14px;background:#fff;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:8px;padding:11px 16px;background:#75452c;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e8dfd4;color:#3b2418}
+main{max-width:900px;margin:auto;padding:18px}
+.intro{background:#fff;border-radius:12px;padding:18px;margin-bottom:18px}
+h2{color:#573521}
+#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border-radius:12px;padding:17px;box-shadow:0 2px 8px #00000010}
+.card h3{margin:0 0 10px;color:#573521}
+.card p{line-height:1.5;color:#5e5a55}
+.tag{display:inline-block;background:#f0e5d8;color:#75452c;padding:5px 9px;border-radius:20px;font-size:12px;margin:5px 0 12px}
+.card button{display:block;width:100%}
+#lesson{display:none;background:white;border-radius:12px;padding:20px;margin-top:18px;line-height:1.7}
+#lesson h2{margin-top:0}
+footer{text-align:center;padding:25px;color:#746b62}
 </style>
 </head>
 <body>
+
 <header>
 <h1>☕ Coffee Academy</h1>
-<p id="slogan">Learn Coffee. Improve Quality. Build Your Future.</p>
+<p id="subtitle">Learn Coffee from Farming to Export</p>
 </header>
+
 <nav>
-<strong id="navTitle">Coffee Education</strong>
-<button onclick="changeLanguage()" id="langBtn">አማርኛ</button>
+<button onclick="setLanguage('en')">English</button>
+<button class="secondary" onclick="setLanguage('am')">አማርኛ</button>
 </nav>
+
 <main>
-<div id="home">
-<section class="hero">
+<section class="intro">
 <h2 id="welcome">Welcome to Coffee Academy</h2>
-<p id="intro">Learn coffee from farming to aroma.</p>
-<button onclick="document.getElementById('courses').scrollIntoView()"
-id="startBtn">Explore Courses</button>
+<p id="description">Explore coffee knowledge from the farm to the international market.</p>
+<p><strong id="courseCount">18 Courses Available</strong></p>
 </section>
-<h2 id="courseTitle">Our Courses</h2>
+
+<h2 id="coursesTitle">Our Courses</h2>
 <div id="courses"></div>
-</div>
-<div id="study" hidden>
-<button class="back" onclick="goHome()" id="backBtn">← Back to courses</button>
-<div class="lesson">
+
+<section id="lesson">
+<button class="secondary" onclick="closeLesson()" id="backButton">← Back to courses</button>
 <h2 id="lessonTitle"></h2>
 <p id="lessonDescription"></p>
-<h3 id="topicsTitle">Topics</h3>
-<ul id="topics"></ul>
-<h3 id="quizTitle">Knowledge Check</h3>
-<p id="question"></p>
-<div id="answers"></div>
-<p id="result"></p>
-</div>
-</div>
+<h3 id="learningTitle">What you will learn</h3>
+<ul id="lessonTopics"></ul>
+</section>
 </main>
-<footer>☕ Coffee Academy – Education for the Coffee Community</footer>
+
+<footer>☕ Coffee Academy | Learn • Practice • Grow</footer>
+
 <script>
-let language="en";
-let current=0;
-const data=[
-["🌱","Coffee Farming","Introduction to coffee farming and production.","የቡና እርሻና ምርት መግቢያ።",["Coffee farming introduction","Importance of coffee","Coffee production stages"],["የቡና እርሻ መግቢያ","የቡና ጥቅም","የቡና ምርት ደረጃዎች"]],
-["🌿","Coffee Plant Biology","Understand the coffee plant.","የቡና ተክልን አወቃቀር መረዳት።",["Roots, stem and leaves","Flowers and cherries","Plant growth"],["ሥር፣ ግንድና ቅጠል","አበባና ፍሬ","የተክል እድገት"]],
-["🌳","Coffee Species & Varieties","Arabica, Robusta and coffee varieties.","አረቢካ፣ ሮቡስታና የቡና ዝርያዎች።",["Arabica","Robusta","Ethiopian coffee varieties"],["አረቢካ","ሮቡስታ","የኢትዮጵያ የቡና ዝርያዎች"]],
-["🌦️","Climate & Land Selection","Choose suitable climate and farmland.","ተስማሚ አየር ንብረትና መሬት መምረጥ።",["Temperature and rainfall","Altitude","Land selection"],["ሙቀትና ዝናብ","ከፍታ","የመሬት ምርጫ"]],
-["🪴","Soil Preparation","Soil health and preparation.","የአፈር ጤናና ዝግጅት።",["Soil types","Soil fertility","Soil conservation"],["የአፈር ዓይነቶች","የአፈር ለምነት","የአፈር ጥበቃ"]],
-["🌱","Seed & Nursery","Seed selection and nursery management.","የዘር ምርጫና የችግኝ ጣቢያ አስተዳደር።",["Seed selection","Seed germination","Nursery care"],["የዘር ምርጫ","ዘር ማብቀል","የችግኝ እንክብካቤ"]],
-["🌳","Planting & Spacing","Planting methods and spacing.","የተከላ ዘዴዎችና የተክል ርቀት።",["Planting holes","Spacing","Transplanting"],["የተከላ ጉድጓድ","የተክል ርቀት","ችግኝ መትከል"]],
-["🌿","Farm Management","Manage a productive coffee farm.","ምርታማ የቡና እርሻ ማስተዳደር።",["Pruning","Weed management","Fertilization"],["ቅርንጫፍ መቁረጥ","አረም መቆጣጠር","ማዳበሪያ"]],
-["🌼","Flowering & Cherry Development","Understand flowering and fruit growth.","የአበባና የፍሬ እድገት።",["Flowering","Cherry development","Maturity"],["አበባ ማበብ","የፍሬ እድገት","የፍሬ ብስለት"]],
-["🧺","Harvesting & Sorting","Harvest ripe cherries and sort them.","የበሰለ ቡና መልቀምና መለየት።",["Selective picking","Cherry sorting","Harvest hygiene"],["የበሰለ ፍሬ መልቀም","ፍሬ መለየት","የምርት ንጽህና"]],
-["💧","Coffee Processing","Washed, Natural, Honey and Anaerobic.","የቡና ማቀነባበር ዘዴዎች።",["Washed process","Natural process","Honey and anaerobic"],["የውሃ ማጠቢያ ዘዴ","የተፈጥሮ ዘዴ","Honey እና Anaerobic"]],
-["☀️","Drying & Storage","Drying, moisture and safe storage.","ማድረቅ፣ እርጥበትና ማከማቻ።",["Drying methods","Moisture control","Safe storage"],["የማድረቅ ዘዴዎች","እርጥበት ቁጥጥር","ደህንነቱ የተጠበቀ ማከማቻ"]],
-["⚙️","Hulling & Milling","Prepare coffee for grading and export.","ቡናን ለደረጃ አሰጣጥና ለወጪ ንግድ ማዘጋጀት።",["Hulling","Milling","Screening"],["ቅርፊት ማስወገድ","ማሽከርከርና ማጽዳት","በመጠን መለየት"]],
-["🔬","Green Coffee Grading","Evaluate green coffee quality.","የጥሬ ቡና ጥራት መመዘን።",["Physical quality","Screen size","Defect identification"],["አካላዊ ጥራት","የፍሬ መጠን","ጉድለት መለየት"]],
-["📋","Defect Calculation","Identify and calculate coffee defects.","የቡና ጉድለቶችን መለየትና ማስላት።",["Primary defects","Secondary defects","Defect calculation"],["ዋና ጉድለቶች","ሁለተኛ ደረጃ ጉድለቶች","የጉድለት ስሌት"]],
-["🔥","Coffee Roasting","Understand roasting and roast development.","የቡና ጥብስና የጥብስ እድገት።",["Roasting stages","Roast profiles","Roast development"],["የጥብስ ደረጃዎች","የጥብስ መለያዎች","የጥብስ እድገት"]],
-["☕","Cupping & Sensory Evaluation","Taste and evaluate coffee quality.","ቡናን በጣዕምና በስሜት መመዘን።",["Cupping preparation","Cupping protocol","Flavor evaluation"],["የCupping ዝግጅት","የCupping ሥርዓት","የጣዕም ምዘና"]],
-["🌸","Coffee Aroma","Understand fragrance, aroma and flavor.","የቡና ሽታ፣ መዓዛና ጣዕም መረዳት።",["Fragrance and aroma","Aroma categories","Flavor and aftertaste"],["Fragrance እና Aroma","የመዓዛ ዓይነቶች","ጣዕምና Aftertaste"]]
+let language = "en";
+
+const courses = [
+{
+icon:"🌱", en:"Coffee Farming", am:"የቡና እርሻ",
+descEn:"Introduction to coffee farming and production.",
+descAm:"ስለ ቡና እርሻና ምርት መሠረታዊ እውቀት።",
+topicsEn:["Coffee farming systems","Coffee farm establishment","Good agricultural practices"],
+topicsAm:["የቡና እርሻ ስርዓቶች","የቡና እርሻ ማቋቋም","ጥሩ የግብርና አሠራሮች"]
+},
+{
+icon:"🌿", en:"Coffee Plant Biology", am:"የቡና ተክል ባዮሎጂ",
+descEn:"Understand the structure and growth of the coffee plant.",
+descAm:"የቡና ተክልን አወቃቀርና እድገት መረዳት።",
+topicsEn:["Roots and stems","Leaves and flowers","Coffee cherry development"],
+topicsAm:["ሥርና ግንድ","ቅጠልና አበባ","የቡና ፍሬ እድገት"]
+},
+{
+icon:"🌳", en:"Coffee Species & Varieties", am:"የቡና ዝርያዎች",
+descEn:"Explore Arabica, Robusta and coffee varieties.",
+descAm:"አረቢካ፣ ሮቡስታና የተለያዩ የቡና ዝርያዎችን መማር።",
+topicsEn:["Arabica coffee","Robusta coffee","Ethiopian coffee varieties"],
+topicsAm:["አረቢካ ቡና","ሮቡስታ ቡና","የኢትዮጵያ የቡና ዝርያዎች"]
+},
+{
+icon:"🌦️", en:"Climate & Land Selection", am:"የአየር ንብረትና የመሬት ምርጫ",
+descEn:"Learn suitable climate and land for coffee.",
+descAm:"ለቡና ተስማሚ የአየር ንብረትና መሬት መምረጥ።",
+topicsEn:["Rainfall and temperature","Altitude","Land suitability"],
+topicsAm:["ዝናብና ሙቀት","ከፍታ","የመሬት ተስማሚነት"]
+},
+{
+icon:"🟤", en:"Soil Preparation", am:"የአፈር ዝግጅት",
+descEn:"Understand soil health and preparation.",
+descAm:"የአፈር ጤናና የአፈር ዝግጅትን መማር።",
+topicsEn:["Soil types","Soil fertility","Soil conservation"],
+topicsAm:["የአፈር ዓይነቶች","የአፈር ለምነት","የአፈር ጥበቃ"]
+},
+{
+icon:"🌱", en:"Seed & Nursery", am:"ዘርና ችግኝ ጣቢያ",
+descEn:"Learn seed selection and nursery management.",
+descAm:"ዘር መምረጥና የችግኝ ጣቢያ አስተዳደር።",
+topicsEn:["Seed selection","Seed germination","Nursery management"],
+topicsAm:["የዘር ምርጫ","የዘር ማብቀል","የችግኝ ጣቢያ አስተዳደር"]
+},
+{
+icon:"🌳", en:"Planting & Spacing", am:"ተከላና የተክሎች ርቀት",
+descEn:"Learn coffee planting and spacing methods.",
+descAm:"የቡና ተከላና የተክሎች ርቀት ዘዴዎችን መማር።",
+topicsEn:["Planting methods","Spacing","Transplanting seedlings"],
+topicsAm:["የተከላ ዘዴዎች","የተክል ርቀት","ችግኝ መትከል"]
+},
+{
+icon:"🚜", en:"Farm Management", am:"የእርሻ አስተዳደር",
+descEn:"Learn farm maintenance and good practices.",
+descAm:"የእርሻ ጥገናና ጥሩ የእርሻ አሠራሮችን መማር።",
+topicsEn:["Pruning","Weed control","Pest and disease management"],
+topicsAm:["ቅርንጫፍ መቁረጥ","አረም መቆጣጠር","ተባይና በሽታ መቆጣጠር"]
+},
+{
+icon:"🌸", en:"Flowering & Cherry Development", am:"አበባና የቡና ፍሬ እድገት",
+descEn:"Understand flowering and cherry maturity.",
+descAm:"የቡና አበባና የፍሬ ብስለትን መረዳት።",
+topicsEn:["Flowering stages","Fruit development","Cherry maturity"],
+topicsAm:["የአበባ ደረጃዎች","የፍሬ እድገት","የፍሬ ብስለት"]
+},
+{
+icon:"🧺", en:"Harvesting & Sorting", am:"መልቀምና መለየት",
+descEn:"Learn selective picking and cherry sorting.",
+descAm:"በጥራት መልቀምና የቡና ፍሬ መለየትን መማር።",
+topicsEn:["Selective picking","Cherry sorting","Harvest hygiene"],
+topicsAm:["በምርጫ መልቀም","የቡና ፍሬ መለየት","የመልቀም ንጽህና"]
+},
+{
+icon:"💧", en:"Coffee Processing", am:"የቡና ማቀነባበር",
+descEn:"Washed, Natural, Honey and Anaerobic processing.",
+descAm:"Washed፣ Natural፣ Honey እና Anaerobic የቡና ማቀነባበር ዘዴዎች።",
+topicsEn:["Washed processing","Natural processing","Honey and Anaerobic processing"],
+topicsAm:["የውሃ ማቀነባበር","የደረቅ ማቀነባበር","Honey እና Anaerobic ማቀነባበር"]
+},
+{
+icon:"☀️", en:"Drying & Storage", am:"ማድረቅና ማከማቻ",
+descEn:"Learn drying, moisture control and storage.",
+descAm:"ማድረቅ፣ እርጥበት መቆጣጠርና ማከማቻን መማር።",
+topicsEn:["Drying methods","Moisture measurement","Safe storage"],
+topicsAm:["የማድረቅ ዘዴዎች","እርጥበት መለካት","ደህንነቱ የተጠበቀ ማከማቻ"]
+},
+{
+icon:"⚙️", en:"Hulling & Milling", am:"ሁሊንግና ሚሊንግ",
+descEn:"Understand coffee hulling and milling operations.",
+descAm:"የቡና ሁሊንግና ሚሊንግ ሂደቶችን መረዳት።",
+topicsEn:["Hulling","Milling equipment","Screening and cleaning"],
+topicsAm:["ሁሊንግ","የሚሊንግ መሣሪያዎች","ማጣራትና ማጽዳት"]
+},
+{
+icon:"🔬", en:"Coffee Grading & Defects", am:"የቡና ደረጃ አሰጣጥና ጉድለቶች",
+descEn:"Learn green coffee grading and defect identification.",
+descAm:"የጥሬ ቡና ደረጃ አሰጣጥና ጉድለቶችን መለየት።",
+topicsEn:["Physical grading","Primary and secondary defects","Screen size"],
+topicsAm:["አካላዊ ደረጃ አሰጣጥ","ዋናና ሁለተኛ ደረጃ ጉድለቶች","የወንፊት መጠን"]
+},
+{
+icon:"🔥", en:"Coffee Roasting", am:"ቡና መጥበስ",
+descEn:"Understand roasting stages and roast profiles.",
+descAm:"የቡና መጥበስ ደረጃዎችንና የRoast Profile አዘገጃጀትን መማር።",
+topicsEn:["Roasting stages","Roast development","Roast profiles"],
+topicsAm:["የመጥበስ ደረጃዎች","የመጥበስ እድገት","የመጥበስ ፕሮፋይል"]
+},
+{
+icon:"☕", en:"Cupping & Sensory Evaluation", am:"ኩፒንግና የስሜት ምዘና",
+descEn:"Learn coffee tasting and sensory evaluation.",
+descAm:"የቡና ቅምሻና የስሜት ምዘናን መማር።",
+topicsEn:["Cupping preparation","Fragrance and aroma","Flavor, acidity and body"],
+topicsAm:["የኩፒንግ ዝግጅት","Fragrance እና Aroma","Flavor፣ Acidity እና Body"]
+},
+{
+icon:"🌺", en:"Coffee Aroma & Flavor", am:"የቡና መዓዛና ጣዕም",
+descEn:"Explore aroma, flavor notes and sensory characteristics.",
+descAm:"የቡና መዓዛ፣ የጣዕም መግለጫዎችና የስሜት ባህሪያትን መማር።",
+topicsEn:["Aroma families","Flavor notes","Describing coffee sensory qualities"],
+topicsAm:["የመዓዛ ቤተሰቦች","የጣዕም መግለጫዎች","የቡና ስሜታዊ ጥራት መግለጽ"]
+},
+{
+icon:"📦", en:"Coffee Export", am:"የቡና ወጪ ንግድ",
+descEn:"Learn export preparation, documentation and standards.",
+descAm:"የቡና ወጪ ንግድ ዝግጅት፣ ሰነዶችና ደረጃዎችን መማር።",
+topicsEn:["Export preparation","Warehouse and packaging","Export documentation"],
+topicsAm:["የወጪ ንግድ ዝግጅት","መጋዘንና ማሸግ","የወጪ ንግድ ሰነዶች"]
+}
 ];
-function render(){
-document.getElementById("courses").innerHTML=data.map((c,i)=>`
-<div class="card" onclick="openCourse(${i})">
-<h3>${c[0]} ${c[1]}</h3>
-<p>${language==="en"?c[2]:c[3]}</p>
-<span class="tag">${language==="en"?"COURSE":"ትምህርት"}</span>
-</div>`).join("");
-document.getElementById("welcome").textContent=language==="en"?"Welcome to Coffee Academy":"ወደ ቡና አካዳሚ እንኳን በደህና መጡ";
-document.getElementById("intro").textContent=language==="en"?"Your journey from coffee farming to aroma starts here.":"ከቡና እርሻ እስከ መዓዛ ያለውን ትምህርት እዚህ ይጀምሩ።";
-document.getElementById("courseTitle").textContent=language==="en"?"Our Courses":"የትምህርት ክፍሎቻችን";
-document.getElementById("startBtn").textContent=language==="en"?"Explore Courses":"ትምህርቶችን ይመልከቱ";
-document.getElementById("navTitle").textContent=language==="en"?"Coffee Education":"የቡና ትምህርት";
-document.getElementById("langBtn").textContent=language==="en"?"አማርኛ":"English";
-document.getElementById("backBtn").textContent=language==="en"?"← Back to courses":"← ወደ ትምህርቶች ተመለስ";
-document.getElementById("topicsTitle").textContent=language==="en"?"Topics":"የትምህርቱ ይዘቶች";
-document.getElementById("quizTitle").textContent=language==="en"?"Knowledge Check":"የእውቀት ፈተና";
+
+function setLanguage(lang){
+ language=lang;
+ document.getElementById("subtitle").textContent =
+ lang==="en"?"Learn Coffee from Farming to Export":"ከቡና እርሻ እስከ ወጪ ንግድ ድረስ ይማሩ";
+ document.getElementById("welcome").textContent =
+ lang==="en"?"Welcome to Coffee Academy":"ወደ ቡና አካዳሚ እንኳን በደህና መጡ";
+ document.getElementById("description").textContent =
+ lang==="en"?"Explore coffee knowledge from the farm to the international market.":"ከእርሻ እስከ ዓለም አቀፍ ገበያ ያለውን የቡና እውቀት ይመርምሩ።";
+ document.getElementById("coursesTitle").textContent =
+ lang==="en"?"Our Courses":"የትምህርት ኮርሶቻችን";
+ document.getElementById("courseCount").textContent =
+ lang==="en"?"18 Courses Available":"18 የትምህርት ኮርሶች ይገኛሉ";
+ document.getElementById("backButton").textContent =
+ lang==="en"?"← Back to courses":"← ወደ ኮርሶች ተመለስ";
+ document.getElementById("learningTitle").textContent =
+ lang==="en"?"What you will learn":"የሚማሯቸው ትምህርቶች";
+ renderCourses();
 }
-function openCourse(i){
-current=i;
-let c=data[i];
-document.getElementById("home").hidden=true;
-document.getElementById("study").hidden=false;
-document.getElementById("lessonTitle").textContent=c[0]+" "+c[1];
-document.getElementById("lessonDescription").textContent=language==="en"?c[2]:c[3];
-document.getElementById("topics").innerHTML=(language==="en"?c[4]:c[5]).map(x=>"<li>"+x+"</li>").join("");
-document.getElementById("question").textContent=language==="en"?"Which topic belongs to this course?":"ከዚህ ትምህርት ጋር የሚዛመደው የትኛው ነው?";
-document.getElementById("answers").innerHTML="";
-let correct=c[language==="en"?4:5][0];
-let wrong=language==="en"?"International shipping":"ዓለም አቀፍ ጭነት";
-[correct,wrong].sort(()=>Math.random()-.5).forEach(a=>{
-let b=document.createElement("button");
-b.textContent=a;b.style.margin="5px";
-b.onclick=()=>document.getElementById("result").textContent=a===correct?(language==="en"?"Correct! Well done.":"ትክክል! በጣም ጥሩ።"):(language==="en"?"Try again.":"እንደገና ሞክር።");
-document.getElementById("answers").appendChild(b);
-});
-document.getElementById("result").textContent="";
+
+function renderCourses(){
+ const container=document.getElementById("courses");
+ container.innerHTML="";
+ courses.forEach((c,i)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const title=language==="en"?c.en:c.am;
+  const desc=language==="en"?c.descEn:c.descAm;
+  card.innerHTML=`
+   <h3>${c.icon} ${title}</h3>
+   <p>${desc}</p>
+   <span class="tag">${language==="en"?"PREMIUM COURSE":"የክፍያ ትምህርት"}</span>
+   <button>${language==="en"?"Open Course":"ትምህርቱን ክፈት"}</button>`;
+  card.querySelector("button").onclick=()=>openLesson(i);
+  container.appendChild(card);
+ });
 }
-function goHome(){
-document.getElementById("study").hidden=true;
-document.getElementById("home").hidden=false;
+
+function openLesson(i){
+ const c=courses[i];
+ document.getElementById("lessonTitle").textContent=
+  c.icon+" "+(language==="en"?c.en:c.am);
+ document.getElementById("lessonDescription").textContent=
+  language==="en"?c.descEn:c.descAm;
+ const topics=language==="en"?c.topicsEn:c.topicsAm;
+ document.getElementById("lessonTopics").innerHTML=
+  topics.map(t=>"<li>"+t+"</li>").join("");
+ document.getElementById("lesson").style.display="block";
+ document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
 }
-function changeLanguage(){
-language=language==="en"?"am":"en";
-render();
-if(!document.getElementById("study").hidden)openCourse(current);
+
+function closeLesson(){
+ document.getElementById("lesson").style.display="none";
+ document.getElementById("coursesTitle").scrollIntoView({behavior:"smooth"});
 }
-render();
+
+renderCourses();
 </script>
 </body>
 </html>
